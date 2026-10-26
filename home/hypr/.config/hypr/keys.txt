@@ -1,0 +1,17 @@
+Super+T	Kitty
+Super+Space	Launcher
+Super+B	Zen Browser
+Super+K	Esta lista de atalhos
+Super+Q	Fechar janela
+Super+F	Tela cheia
+Super+V	Alternar flutuante
+Super+M	Sair do Hyprland
+Super+1…0	Ir para o workspace 1–10
+Super+Shift+1…0	Mover janela para o workspace 1–10
+Super+, / Super+.	Workspace anterior / próximo
+Super+Shift+, / Super+Shift+.	Mover janela para o workspace anterior / próximo
+Super+Shift+←	Mover janela para a tela do notebook
+Super+Shift+→	Mover janela para o monitor externo
+Super+W / Super+Shift+W	Próximo / anterior wallpaper
+Print	Captura de tela
+Shift+Print	Captura de região

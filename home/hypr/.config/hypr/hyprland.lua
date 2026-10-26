@@ -94,6 +94,7 @@ hl.window_rule({
 hl.bind(mod .. " + T", hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. " + SPACE", hl.dsp.exec_cmd("fuzzel"))
 hl.bind(mod .. " + B", hl.dsp.exec_cmd("zen-browser"))
+hl.bind(mod .. " + K", hl.dsp.exec_cmd(home .. "/.config/hypr/keys"))
 hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))

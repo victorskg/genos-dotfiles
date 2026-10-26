@@ -1,0 +1,4 @@
+#!/bin/bash
+set -euo pipefail
+
+exec fuzzel --dmenu --prompt "Atalhos " < "$(dirname "$(readlink -f "$0")")/keys.txt" >/dev/null

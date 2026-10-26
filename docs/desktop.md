@@ -15,6 +15,7 @@ Layout is dwindle. Keyboard layout is Brazilian ABNT2. New windows open on an em
 | Super+T | Kitty |
 | Super+Space | Fuzzel |
 | Super+B | Zen Browser |
+| Super+K | List of these bindings in Fuzzel (`~/.config/hypr/keys.txt`) |
 | Super+Q | Close the active window |
 | Super+F | Fullscreen |
 | Super+V | Toggle floating |
