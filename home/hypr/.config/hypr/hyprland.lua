@@ -85,11 +85,8 @@ layer_blur("launcher-blur", "fuzzel")
 layer_blur("notification-blur", "notifications")
 layer_blur("popup-blur", "genos-popup")
 
-hl.window_rule({
-    name = "open-alone",
-    match = { modal = false },
-    workspace = "emptynm",
-})
+hl.workspace_rule({ workspace = "1", monitor = "eDP-1", default = true })
+hl.workspace_rule({ workspace = "2", monitor = "HDMI-A-1", default = true })
 
 hl.bind(mod .. " + T", hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. " + SPACE", hl.dsp.exec_cmd("fuzzel"))
@@ -132,10 +129,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("mako")
     hl.exec_cmd("wl-clip-persist --clipboard regular")
     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
-    hl.exec_cmd(home .. "/.config/hypr/workspace-follow.py")
+    hl.exec_cmd(home .. "/.config/hypr/workspace-compact.py")
     hl.exec_cmd(home .. "/.config/hypr/wallpaper show")
-end)
-
-hl.on("config.reloaded", function()
-    hl.exec_cmd(home .. "/.config/hypr/workspace-follow.py")
 end)

@@ -12,7 +12,7 @@ No perfil de uso, o player do X desmonta o vídeo e o remonta no tamanho origina
 
 `zen-themes.json` está vazio e `chrome/zen-themes.css` não tem regra. Não há mod nem CSS de usuário nessa falha.
 
-O `xulstore.json` grava `main-window` como 948x1012, `sizemode` `maximized`. O Hyprland mostra a mesma janela em 1892x1008. A regra `open-alone` move a janela para um workspace vazio depois do map, então o primeiro `configure` pode ser metade do tile (948x1012) antes da janela ir para o workspace vazio. Corrigir esse tamanho gravado não foi testado como correção.
+O `xulstore.json` grava `main-window` como 948x1012, `sizemode` `maximized`. O Hyprland mostra a mesma janela em 1892x1008. A regra `open-alone`, removida depois, movia a janela para um workspace vazio depois do map, então o primeiro `configure` podia ser metade do tile (948x1012). Corrigir esse tamanho gravado não foi testado como correção.
 
 ## Soluções tentadas
 

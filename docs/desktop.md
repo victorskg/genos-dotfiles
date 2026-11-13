@@ -4,9 +4,9 @@ Expected behavior of the GenOS session. `$mod` is Super.
 
 ## Session
 
-`greetd` owns TTY 1 and draws the GenOS login screen with ReGreet inside Hyprland, started through `start-hyprland`. The login Hyprland reads `/etc/greetd/hyprland.lua`. The keyboard is ABNT2. After a successful login, the only session is Hyprland through `start-hyprland`, which reads `~/.config/hypr/hyprland.lua`. That session launches Waybar, Mako, the polkit agent, `workspace-follow.py`, and `wallpaper show`. Reloading the config restarts the workspace follower. If the login screen fails, another TTY is still available with Ctrl+Alt+F2.
+`greetd` owns TTY 1 and draws the GenOS login screen with ReGreet inside Hyprland, started through `start-hyprland`. The login Hyprland reads `/etc/greetd/hyprland.lua`. The keyboard is ABNT2. After a successful login, the only session is Hyprland through `start-hyprland`, which reads `~/.config/hypr/hyprland.lua`. That session launches Waybar, Mako, the polkit agent, and `wallpaper show`. If the login screen fails, another TTY is still available with Ctrl+Alt+F2.
 
-Layout is dwindle. Keyboard layout is Brazilian ABNT2. New windows open on an empty workspace (`open-alone`).
+Layout is dwindle. Keyboard layout is Brazilian ABNT2. New windows open on the current workspace.
 
 ## Bindings
 
@@ -46,18 +46,9 @@ Sign-in for these windows is Chromium's default profile. Zen remains the handler
 
 ## Workspaces and monitors
 
-The laptop panel is the monitor whose name starts with `eDP`. Any other connected monitor is external. If several externals exist, the focused one is chosen, otherwise the first.
+Workspace rules bind workspace 1 to `eDP-1` (the laptop panel) and workspace 2 to `HDMI-A-1` (the external monitor). Each is the default workspace of its monitor. Other workspaces open on the monitor that is focused when they are created.
 
-With an external monitor connected:
-
-- Numbered workspaces stay on the external monitor.
-- The laptop shows a companion workspace named `ext-N`, where `N` is the focused numbered workspace.
-- Waybar lists numbered workspaces only. It hides names matching `ext-*`.
-- Unplugging the external monitor moves windows off `ext-*` back onto their numbered workspaces and focuses the last main workspace.
-
-When the follower starts with no windows open, it focuses workspace 1 on the external monitor (or the only monitor).
-
-Closing the last window on a numbered workspace closes the gap. Higher occupied workspaces shift down to fill it. If nothing is higher, focus moves to the nearest lower occupied workspace.
+`workspace-compact.py` starts with Hyprland and keeps the occupied workspaces from 3 upward contiguous. After a window closes or moves, it moves the windows of higher workspaces down so no number is skipped (3, 5 becomes 3, 4). A monitor that was showing a renumbered workspace follows it. Workspaces 1 and 2 are never renumbered.
 
 ## Bar
 
@@ -65,7 +56,7 @@ Waybar is a vertical island on the left edge, 48 px wide and fully rounded, floa
 
 The bar shows icons from Symbols Nerd Font. Names, percentages, and titles appear in the tooltip. The clock shows only the time, in EB Garamond. Its tooltip is Waybar's calendar. Scroll moves the month. Right click switches between month and year.
 
-Each occupied workspace is a circle. The focused window's icon sits inside that workspace. Empty workspaces stay hidden. Names matching `ext-*` stay hidden.
+Each occupied workspace is a circle. The focused window's icon sits inside that workspace. Empty workspaces stay hidden. 
 
 The status cluster, from top to bottom, is media, CPU, memory, Bluetooth, network, volume, battery, and power.
 

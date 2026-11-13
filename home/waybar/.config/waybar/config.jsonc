@@ -21,7 +21,6 @@
 
   "hyprland/workspaces": {
     "all-outputs": true,
-    "ignore-workspaces": ["^ext-.*"],
     "format": "󰧟",
     "workspace-taskbar": {
       "enable": true,
