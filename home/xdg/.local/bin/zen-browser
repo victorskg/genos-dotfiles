@@ -1,0 +1,5 @@
+#!/bin/bash
+# Run Zen in a cgroup scope capped at 12G so a runaway tab triggers the OOM killer
+# inside the scope instead of taking down the desktop session.
+exec systemd-run --user --scope --quiet -p MemoryMax=12G -p MemorySwapMax=0 \
+  /opt/zen-browser-bin/zen-bin "$@"

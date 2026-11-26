@@ -44,6 +44,10 @@ The icon is a PNG in `~/.local/share/icons/hicolor/256x256/apps/`. The script re
 
 Sign-in for these windows is Chromium's default profile. Zen remains the handler for ordinary links.
 
+## Browser memory limit
+
+`~/.local/bin/zen-browser` (package `xdg`) starts Zen inside a transient systemd scope with `MemoryMax=12G` and `MemorySwapMax=0`. A tab that leaks memory makes the kernel OOM killer act inside that scope, so only Zen is terminated and the session (Waybar, portals, D-Bus) is unaffected. `~/.local/share/applications/zen.desktop` overrides the system entry so links opened from other applications use the same wrapper. To verify, run `zen-browser` and read `memory.max` in the scope's cgroup under `/sys/fs/cgroup/`; the expected value is `12884901888`.
+
 ## Workspaces and monitors
 
 Workspace rules bind workspace 1 to `eDP-1` (the laptop panel) and workspace 2 to `HDMI-A-1` (the external monitor). Each is the default workspace of its monitor. Other workspaces open on the monitor that is focused when they are created.
