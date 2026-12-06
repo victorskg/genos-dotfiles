@@ -13,5 +13,6 @@ Super+Shift+, / Super+Shift+.	Mover janela para o workspace anterior / próximo
 Super+Shift+←	Mover janela para a tela do notebook
 Super+Shift+→	Mover janela para o monitor externo
 Super+W / Super+Shift+W	Próximo / anterior wallpaper
+Super+Ctrl+W	Escolher wallpaper com miniaturas
 Print	Captura de tela
 Shift+Print	Captura de região

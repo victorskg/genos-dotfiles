@@ -12,7 +12,7 @@ mapfile -d '' files < <(find "$dir" -maxdepth 1 -type f \
   -print0 | sort -z)
 
 usage() {
-  echo "usage: wallpaper [next|prev|show|list|add FILE|set FILE]" >&2
+  echo "usage: wallpaper [next|prev|pick|show|list|add FILE|set FILE]" >&2
   exit 1
 }
 
@@ -88,6 +88,26 @@ step() {
   choose "${files[$idx]}"
 }
 
+pick() {
+  local current idx i name
+  need_files
+  current=$(readlink -f "$link" 2>/dev/null || true)
+  idx=$(index_of "$current")
+  ((idx < 0)) && idx=0
+  entries() {
+    for i in "${!files[@]}"; do
+      name=$(basename "${files[$i]}")
+      case ${name,,} in
+        *.png) printf '%s\0icon\x1f%s\n' "$name" "${files[$i]}" ;;
+        *) printf '%s\n' "$name" ;;
+      esac
+    done
+  }
+  i=$(entries | fuzzel --dmenu --index --hide-prompt \
+    --line-height 120 --lines 4 --minimal-lines --width 44 --select-index "$idx") || exit 0
+  [[ -n $i ]] && choose "${files[$i]}"
+}
+
 copy_in() {
   local src base dest
   [[ $# -eq 1 && -n $1 ]] || usage
@@ -114,6 +134,7 @@ copy_in() {
 cmd=${1:-next}
 case $cmd in
   next | prev) step "$cmd" ;;
+  pick) pick ;;
   show)
     if [[ ! -f $link ]] && ((${#files[@]} > 0)); then
       ln -sfn "${files[0]}" "$link"

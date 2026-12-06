@@ -120,6 +120,7 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(osd .. " brightness-down"), hel
 
 hl.bind(mod .. " + W", hl.dsp.exec_cmd(home .. "/.config/hypr/wallpaper next"))
 hl.bind(mod .. " + SHIFT + W", hl.dsp.exec_cmd(home .. "/.config/hypr/wallpaper prev"))
+hl.bind(mod .. " + CTRL + W", hl.dsp.exec_cmd(home .. "/.config/hypr/wallpaper pick"))
 
 hl.bind(mod .. " + SHIFT + left", hl.dsp.window.move({ monitor = "eDP-1" }))
 hl.bind(mod .. " + SHIFT + right", hl.dsp.window.move({ monitor = "HDMI-A-1" }))

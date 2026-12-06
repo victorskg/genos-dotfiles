@@ -31,6 +31,7 @@ Layout is dwindle. Keyboard layout is Brazilian ABNT2. New windows open on the c
 | XF86MonBrightnessUp / XF86MonBrightnessDown | Brightness ±5% (never below 1%) and show the OSD |
 | Super+W | Next wallpaper |
 | Super+Shift+W | Previous wallpaper |
+| Super+Ctrl+W | Pick a wallpaper from a Fuzzel list with thumbnails |
 | Super+Shift+Left | Move the window to `eDP-1` |
 | Super+Shift+Right | Move the window to `HDMI-A-1` |
 

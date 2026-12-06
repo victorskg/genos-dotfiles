@@ -10,6 +10,7 @@ Sem arquivos nesse diretório, o desktop permanece na cor do abismo da paleta. A
 | --- | --- |
 | Super+W | Próxima imagem, em ordem de nome |
 | Super+Shift+W | Imagem anterior |
+| Super+Ctrl+W | Lista no Fuzzel com miniatura de cada imagem; Enter aplica a selecionada |
 
 Os mesmos passos no terminal:
 
@@ -18,7 +19,7 @@ wallpaper next
 wallpaper prev
 ```
 
-`wallpaper` sem argumentos equivale a `next`. Uma notificação mostra o nome do arquivo que passou a ser exibido.
+`wallpaper pick` abre a lista com miniaturas. Só imagens `png` mostram miniatura; `jpg`, `jpeg` e `webp` aparecem só com o nome. `wallpaper` sem argumentos equivale a `next`. Uma notificação mostra o nome do arquivo que passou a ser exibido.
 
 `wallpaper list` lista a coleção. O arquivo ativo fica marcado com `*`.
 
