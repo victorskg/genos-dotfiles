@@ -6,7 +6,6 @@ window { background-color: rgba(0, 0, 0, 0); }
 #panel {
     background-color: alpha(@surface, 0.88);
     border: 1px solid alpha(@line, 0.9);
-    border-top-color: alpha(@accent, 0.5);
     border-radius: 16px;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     padding: 0;
@@ -44,7 +43,7 @@ window { background-color: rgba(0, 0, 0, 0); }
     font-size: 13px;
 }
 
-row.connected #ssid { font-weight: bold; color: @accent_bright; }
+row.connected #ssid { font-weight: bold; color: @fg; }
 
 #error {
     color: @danger;
@@ -85,7 +84,7 @@ button {
 }
 
 button:hover { background-color: alpha(@overlay, 0.9); color: @fg; }
-button:active { background-color: alpha(@accent, 0.22); }
+button:active { background-color: alpha(@accent, 0.14); }
 button:disabled { color: @faint; background: transparent; }
 
 #rescan {
@@ -94,10 +93,10 @@ button:disabled { color: @faint; background: transparent; }
     padding: 8px 11px;
     border-radius: 999px;
     color: @fg;
-    background-color: alpha(@accent, 0.22);
+    background-color: alpha(@overlay, 0.9);
 }
 
-#rescan:hover { background-color: alpha(@accent, 0.38); color: @fg; }
+#rescan:hover { background-color: @line; color: @fg; }
 #rescan:disabled { color: @faint; background-color: alpha(@overlay, 0.6); }
 
 /* ---------- Switch ---------- */
@@ -153,8 +152,7 @@ row:hover #item {
 }
 
 row.connected #item {
-    background-color: alpha(@accent, 0.12);
-    border-color: alpha(@accent, 0.6);
+    background-color: alpha(@accent, 0.14);
 }
 
 #action {
@@ -170,13 +168,12 @@ row.connected #item {
 row:hover #action { color: @fg; }
 
 row.connected #action {
-    background-color: @accent;
     color: @fg;
 }
 
 tooltip {
     background-color: alpha(@surface, 0.94);
-    border: 1px solid alpha(@accent_bright, 0.45);
+    border: 1px solid @line;
     border-radius: 8px;
 }
 
@@ -203,12 +200,11 @@ entry {
 }
 
 entry:focus {
-    border-color: alpha(@accent, 0.8);
-    box-shadow: 0 0 0 1px alpha(@accent, 0.25);
+    border-color: alpha(@accent, 0.6);
 }
 
 entry selection {
-    background-color: alpha(@accent, 0.45);
+    background-color: alpha(@accent, 0.6);
     color: @fg;
 }
 

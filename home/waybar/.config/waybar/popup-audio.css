@@ -5,7 +5,6 @@ window { background-color: rgba(0, 0, 0, 0); }
 #panel {
     background-color: alpha(@surface, 0.88);
     border: 1px solid alpha(@line, 0.9);
-    border-top-color: alpha(@accent, 0.5);
     border-radius: 16px;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     padding: 0;
@@ -46,7 +45,7 @@ window { background-color: rgba(0, 0, 0, 0); }
     font-size: 13px;
 }
 
-row.current #name { font-weight: bold; color: @accent_bright; }
+row.current #name { font-weight: bold; color: @fg; }
 
 #error {
     color: @danger;
@@ -90,8 +89,8 @@ button {
 }
 
 button:hover { background-color: alpha(@overlay, 0.9); color: @fg; }
-button:active { background-color: alpha(@accent, 0.22); }
-button:focus { box-shadow: inset 0 0 0 1px alpha(@accent, 0.5); }
+button:active { background-color: alpha(@accent, 0.14); }
+button:focus { box-shadow: inset 0 0 0 1px alpha(@accent, 0.6); }
 
 list, row, scrolledwindow {
     background: transparent;
@@ -113,8 +112,7 @@ row.in { opacity: 1; }
 row:hover #item { background-color: alpha(@overlay, 0.8); }
 
 row.current #item {
-    background-color: alpha(@accent, 0.12);
-    border-color: alpha(@accent, 0.6);
+    background-color: alpha(@accent, 0.14);
 }
 
 #action {
@@ -127,7 +125,6 @@ row.current #item {
     color: @fg;
 }
 
-row.current #action { background-color: @accent; }
 
 scale {
     min-height: 22px;
@@ -141,7 +138,7 @@ scale trough {
 }
 
 scale highlight {
-    background-color: @accent;
+    background-color: @muted;
     border-radius: 999px;
 }
 
@@ -158,7 +155,7 @@ scale slider {
 
 tooltip {
     background-color: alpha(@surface, 0.94);
-    border: 1px solid alpha(@accent_bright, 0.45);
+    border: 1px solid @line;
     border-radius: 8px;
 }
 

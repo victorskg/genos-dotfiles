@@ -37,7 +37,7 @@ menuitem {
 
 menuitem:hover {
     background-color: @overlay;
-    color: @accent_bright;
+    color: @fg;
 }
 
 menuitem:disabled {

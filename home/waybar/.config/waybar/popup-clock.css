@@ -5,11 +5,12 @@ window { background-color: rgba(0, 0, 0, 0); }
 #panel {
     background-color: @surface;
     border: 1px solid @line;
-    border-top: 1px solid alpha(@accent, 0.5);
     border-radius: 16px;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-    padding: 18px 20px 14px;
+    padding: 0;
 }
+
+#stack { margin: 18px 20px 14px; }
 
 #stack > * { margin-top: 7px; }
 
@@ -50,7 +51,7 @@ calendar.header {
 }
 
 calendar.button {
-    color: @accent_bright;
+    color: @muted;
     background: transparent;
     border: none;
     border-radius: 8px;
@@ -58,7 +59,7 @@ calendar.button {
     margin: 0 4px;
 }
 
-calendar.button:hover { background-color: @overlay; }
+calendar.button:hover { background-color: @overlay; color: @fg; }
 
 calendar:selected {
     color: @fg;
