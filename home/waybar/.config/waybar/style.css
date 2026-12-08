@@ -69,25 +69,31 @@ button:hover {
 #workspaces > button.urgent {
     font-family: "Symbols Nerd Font";
     font-size: 14px;
-    color: @muted;
+    color: @faint;
     min-width: 27px;
     min-height: 27px;
     padding: 0;
-    margin: 3px 0;
-    border-radius: 999px;
-    transition: color 150ms ease, background-color 150ms ease;
+    margin: 3px 6px;
+    border-radius: 0;
+    opacity: 0.55;
+    transition: color 150ms ease, opacity 150ms ease, box-shadow 150ms ease;
 }
 
 #workspaces > button:hover {
-    background-color: @overlay;
-    color: @accent_bright;
+    opacity: 1;
+    color: @fg;
 }
 
 #workspaces > button.active,
 #workspaces > button.active:hover {
-    background-color: @accent;
+    opacity: 1;
     color: @fg;
-    box-shadow: 0 0 12px alpha(@accent_bright, 0.45);
+    box-shadow: inset 3px 0 0 @accent;
+}
+
+#workspaces > button.urgent {
+    opacity: 1;
+    color: @accent_bright;
 }
 
 #workspaces button.taskbar-window,
@@ -124,16 +130,19 @@ button:hover {
 #custom-power {
     font-family: "Symbols Nerd Font";
     font-size: 16px;
-    transition: color 150ms ease, background-color 150ms ease;
+    color: @muted;
+    transition: color 150ms ease;
 }
 
 #apps,
-#system,
 #connections,
 #energy {
-    background-color: @overlay;
-    border-radius: 999px;
-    margin: 0 6px;
+    margin: 0 14px;
+}
+
+#apps,
+#connections {
+    border-bottom: 1px solid @line;
 }
 
 #tray,
@@ -149,14 +158,12 @@ button:hover {
 }
 
 #apps > widget:first-child > *,
-#system > widget:first-child > *,
 #connections > widget:first-child > *,
 #energy > widget:first-child > * {
     padding-top: 9px;
 }
 
 #apps > widget:last-child > *,
-#system > widget:last-child > *,
 #connections > widget:last-child > *,
 #energy > widget:last-child > * {
     padding-bottom: 9px;
@@ -183,12 +190,6 @@ button:hover {
     color: @steel;
 }
 
-#battery.charging,
-#battery.plugged,
-#battery.full {
-    color: @success;
-}
-
 #cpu.warning,
 #memory.warning,
 #battery.warning:not(.charging) {
@@ -202,7 +203,6 @@ button:hover {
 }
 
 #custom-power {
-    color: @accent_bright;
     min-width: 36px;
 }
 
@@ -213,8 +213,11 @@ button:hover {
 #network:hover,
 #pulseaudio:hover,
 #battery:hover,
-#custom-power:hover,
 #clock:hover {
+    color: @fg;
+}
+
+#custom-power:hover {
     color: @accent_bright;
 }
 

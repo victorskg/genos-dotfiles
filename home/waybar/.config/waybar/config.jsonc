@@ -9,21 +9,16 @@
   "spacing": 12,
   "modules-left": ["hyprland/workspaces"],
   "modules-center": ["clock"],
-  "modules-right": ["group/apps", "group/system", "group/connections", "group/energy"],
+  "modules-right": ["group/apps", "group/connections", "group/energy"],
 
   "group/apps": {
     "orientation": "inherit",
     "modules": ["tray", "custom/media"]
   },
 
-  "group/system": {
-    "orientation": "inherit",
-    "modules": ["cpu", "memory"]
-  },
-
   "group/connections": {
     "orientation": "inherit",
-    "modules": ["bluetooth", "network", "pulseaudio"]
+    "modules": ["cpu", "memory", "bluetooth", "network", "pulseaudio"]
   },
 
   "group/energy": {
@@ -80,7 +75,9 @@
 
   "cpu": {
     "interval": 5,
-    "format": "󰻠",
+    "format": "",
+    "format-warning": "󰻠",
+    "format-critical": "󰻠",
     "tooltip-format": "{usage}%",
     "states": {
       "warning": 70,
@@ -90,7 +87,9 @@
 
   "memory": {
     "interval": 5,
-    "format": "󰍛",
+    "format": "",
+    "format-warning": "󰍛",
+    "format-critical": "󰍛",
     "tooltip-format": "{percentage}%",
     "states": {
       "warning": 70,
@@ -151,7 +150,7 @@
       "critical": 15
     },
     "format": "{icon}",
-    "format-charging": "{icon}",
+    "format-charging": "󰂄",
     "format-plugged": "{icon}",
     "format-full": "{icon}",
     "format-icons": ["󰂎", "󰁻", "󰁿", "󰂁", "󰁹"],

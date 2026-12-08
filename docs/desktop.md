@@ -61,23 +61,23 @@ Workspace rules bind workspace 1 to `eDP-1` (the laptop panel) and workspace 2 t
 
 Waybar is a vertical island on the left edge, 48 px wide and fully rounded, floating `bar_margin` (12) from the screen. It has three sections: workspaces at the top, the clock (hours over minutes) in the middle, and the status cluster at the bottom. Windows tile in the remaining area.
 
-Hyprland has no minimize state. Super+H moves the active window to the special workspace `minimized`. Super+Shift+H shows that workspace over the current one. Super+Shift+1 … Super+Shift+0 moves a window back to a regular workspace. Applications that close to the tray keep running and stay reachable through the tray icon. The active workspace is a circle in the theme accent with a soft glow.
+Hyprland has no minimize state. Super+H moves the active window to the special workspace `minimized`. Super+Shift+H shows that workspace over the current one. Super+Shift+1 … Super+Shift+0 moves a window back to a regular workspace. Applications that close to the tray keep running and stay reachable through the tray icon. The active workspace is marked by a 3 px bar in the theme accent on its left side, with no fill and no glow.
 
 The bar shows icons from Symbols Nerd Font. Names, percentages, and titles appear in the tooltip. The clock shows only the time, in EB Garamond. Its tooltip is Waybar's calendar. Scroll moves the month. Right click switches between month and year.
 
-Each occupied workspace is a circle. The focused window's icon sits inside that workspace. Empty workspaces stay hidden. 
+Each occupied workspace shows the focused window's icon. Inactive workspaces are drawn at 55% opacity and become opaque on hover. An urgent workspace uses the bright accent. Empty workspaces stay hidden.
 
-The status cluster, from top to bottom, has four groups (Waybar `group/*` modules): apps (tray, media), system (CPU, memory), connections (Bluetooth, network, volume), and energy (battery, power). Each group is a capsule in the `overlay` color, 36 px wide and fully rounded, inset 6 px from the bar edges. Icons inside a group are 8 px apart. Groups are 12 px apart.
+The status cluster, from top to bottom, has three groups (Waybar `group/*` modules): apps (tray, media), connections (CPU, memory, Bluetooth, network, volume), and energy (battery, power). Groups have no background. A 1 px line in the `line` color, inset 14 px from the bar edges, separates them. Groups are 12 px apart. Status icons use the `muted` color and turn `fg` on hover.
 
 - Tray shows StatusNotifierItem icons (Steam, Discord and similar) at 16 px. Left click activates the application. Right click opens its menu. `apply-theme` writes the tray settings to `tray.jsonc`, which `config.jsonc` includes, and draws Steam as a monochrome glyph in `fg` (`tray-steam.svg`, from `fa-steam_symbol` in Symbols Nerd Font). Waybar 0.16 loads custom tray icons only from absolute paths, which is why the path is generated. Other applications show their own icon.
 - Tray menus and the power menu are GTK menus built by Waybar. Applications send only the items (DBusMenu), so `style.css` sets their look: `surface` background, 1 px `line` border, 16 px corners on a transparent popup window, items with 10 px corners, separators in `line`, submenu arrows in `muted`, and disabled items in `faint`.
 - Media shows play or pause. The tooltip is the artist and the title. Left click toggles playback through `playerctl`. Right click skips to the next track. The module is absent when no player is running. Paused media uses the muted color.
-- CPU and memory show an icon. The tooltip is the percentage. Warning starts at 70 and critical at 90.
+- CPU and memory are hidden below 70%. From 70 they show an icon in the warning color, from 90 in the danger color. The tooltip is the percentage.
 - Wi-Fi shows signal strength. Ethernet and a disconnected radio use their own icons. The tooltip is the network name. Click opens the Wi-Fi popup.
 - Bluetooth shows one icon. The tooltip lists the connected device. Off and disabled use the faint color. Click opens `bluetui` in Kitty.
 - Volume shows a level icon, or a mute icon in steel. The tooltip is the percentage. Scroll changes the volume. Click opens the volume popup.
-- Battery shows a level icon. The tooltip is the capacity and the remaining time. Charging uses green. Warning starts at 30 and critical at 15.
-- Power is a power icon in the accent color. It offers Lock (`hyprlock`), Restart, and Power off.
+- Battery shows a level icon. The tooltip is the capacity and the remaining time. Charging uses a charging icon and no color change. Warning starts at 30 and critical at 15.
+- Power is a power icon in `muted` that takes the bright accent on hover. It offers Lock (`hyprlock`), Restart, and Power off.
 
 The Wi-Fi popup is 310 px wide. The title "Wi-Fi" sits beside the radio switch, with a caption below it (`N networks available`, or `Off`, `Scanning...`, `Connecting to <name>...`). Networks are rows, sorted by signal. Each row shows the signal icon, a lock when the network is secured, the name, and a circular action. The connected row has an accent border, a bright name, and a filled action that disconnects when clicked. Any other row connects when clicked. Secured networks without a saved profile show the password field and the connect icon below the list. The error text appears only when needed. A full-width Rescan pill ends the panel. Rows fade in one after another. The panel namespace is `genos-popup`, which Hyprland blurs.
 
@@ -111,8 +111,8 @@ The theme uses one accent hue per variant. Surfaces, overlays, and lines are neu
 
 Kitty pastes the clipboard with Ctrl+Shift+V and Shift+Insert (remapped from the default primary selection). Ctrl+V is not bound, so terminal programs receive it. Kitty sets `copy_on_select clipboard`. Selecting text with the mouse writes to both the primary selection and the clipboard, so Ctrl+Shift+V pastes the latest selection. Without it, a selection reaches only the primary selection (middle click) and Ctrl+Shift+V pastes an older clipboard entry. On Wayland the source window owns the clipboard, so its content is lost when that window closes. `wl-clip-persist --clipboard regular` starts with Hyprland and keeps a copy of the clipboard after the source closes. It keeps no history.
 
-The window border, the launcher border, and the power icon use the bright accent. Fills that carry foreground text keep the darker accent. Blur brightness is 1. `blur_vibrancy` keeps saturation in the glass.
+The window border and the launcher border use the bright accent. The power icon takes it on hover. Fills that carry foreground text keep the darker accent. Blur brightness is 1. `blur_vibrancy` keeps saturation in the glass.
 
-Window corners are `radius_window` (12). Bar groups, notifications and popups are `radius_popup` (16). Windows cast a shadow (`shadow_range`, `shadow_alpha`). The active border is a gradient from the bright accent to the dim accent. Workspace pills stay circles.
+Window corners are `radius_window` (12). Bar groups, notifications and popups are `radius_popup` (16). Windows cast a shadow (`shadow_range`, `shadow_alpha`). The active border is a gradient from the bright accent to the dim accent. The bar's workspace marker has square corners.
 
 `~/.config/genos/opacity-mode` switches `opacity_mode` between `transparent` and `opaque`, regenerates the theme, and reloads Hyprland, Waybar, and Mako. Opaque mode turns blur off.
