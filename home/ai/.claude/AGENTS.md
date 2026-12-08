@@ -8,6 +8,9 @@
 - Base decisions on verifiable data when relevant.
 - Nobody is always right (neither the user nor the agent). Both converge toward correctness through evidence.
 
+## GUI Applications
+- When working with applications that have a GUI (Godot, Blender, and similar), run them in headless or background mode (`godot --headless`, `blender --background`). Open the GUI only when the task requires it.
+
 ## Tests
 - Write only relevant tests. Do not repeat tests.
 - When tests differ only by input and output, use parameterized tests (e.g., JUnit `@ParameterizedTest`).
@@ -33,6 +36,31 @@ Write documentation following these principles:
 Example:
 - Inadequate (informal and vague): `Now just configure the token and run the project. If something goes wrong, check that everything is correct.`
 - Adequate (technical and objective): `Set the environment variable `API_TOKEN` to a valid token. Then run `npm run dev` to start the application. If an authentication failure occurs, verify the token validity and the associated permissions.`
+
+## Claude Resource Use
+Source: "Which Claude model should you build with?" (claude.dev blog, 2026-11-09, https://claude.dev/blog/which-claude-model-should-you-build-with/). Re-read the article when a model generation changes.
+
+Model and effort per task:
+
+| Task | Model | Effort |
+|---|---|---|
+| Default, everyday engineering and debugging, unsure | Opus 5.5 | `medium`, then `high` |
+| Well-scoped coding (bug fix, spec-driven feature), repeated review or drafting, everyday documents | Sonnet 5.5 | `medium`, then `high` |
+| Classification, extraction, file search, log reading, summaries | Haiku 5.5 | default |
+| Computer use and vision-heavy work | Opus 5.5 | `medium` |
+| Major refactors, migrations, architecture, deep research, leading many subagents, long unattended runs | Fable 5.2 | `medium`, then `high` |
+
+Rules:
+- When a result is not good enough, apply in this order: add self-verification (a test, a build, a script), raise the effort one level, move to the next model at a lower effort.
+- Before raising Opus 5.5 past `high`, test Fable 5.2: past `high`, one more effort level can cost as much as the larger model.
+- Higher effort adds thinking, tool calls and checks; it does not add knowledge or skill.
+- When outcomes are checked automatically, run everything at a low effort and re-run only the failures at a high effort.
+- Keep the expensive model's context for decisions. Give verbose reading (file search, test output, logs) to subagents on `haiku` or `sonnet` (`model:` in the subagent definition, or `CLAUDE_CODE_SUBAGENT_MODEL` for the default). Keep code edits and judgment calls on the main model.
+- Delegate to many cheaper workers only for bulk, independent work. Do not delegate a single chain of dependent steps or work that fits in one context window.
+- Context is resent every turn: keep sessions short. Before switching models mid-task, run `/compact` or start a new session with a short plan, because the prompt cache belongs to the model that wrote it.
+- Measure before adopting a multi-model setup (`opusplan`, advisor): run one real task on each option and compare `/usage`.
+
+List prices per 1M tokens (input / output): Haiku 5.5 $0.10 / $0.50 (up to 100K prompt tokens), Sonnet 5.5 $2 / $10, Opus 5.5 $4 / $20, Fable 5.2 $8 / $40.
 
 ## System Configuration
 - OS: Arch Linux, kernel Linux 7.2.9-arch1-1
