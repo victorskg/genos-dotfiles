@@ -13,23 +13,46 @@ window#waybar {
     padding: 10px 0;
 }
 
+window.popup,
+.csd.popup decoration {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 16px;
+}
+
 menu {
     background: @surface;
     border: 1px solid @line;
-    border-radius: 14px;
+    border-radius: 16px;
     color: @fg;
-    padding: 8px;
+    padding: 6px;
+    -GtkMenuItem-toggle-spacing: 0;
 }
 
 menuitem {
     color: @fg;
-    padding: 8px 16px;
-    border-radius: 8px;
+    padding: 6px 12px;
+    border-radius: 10px;
 }
 
 menuitem:hover {
     background-color: @overlay;
     color: @accent_bright;
+}
+
+menuitem:disabled {
+    color: @faint;
+}
+
+menuitem arrow {
+    color: @muted;
+    min-width: 12px;
+}
+
+menu separator {
+    background-color: @line;
+    min-height: 1px;
+    margin: 6px 8px;
 }
 
 button,
