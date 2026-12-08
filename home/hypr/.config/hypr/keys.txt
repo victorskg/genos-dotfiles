@@ -6,6 +6,8 @@ Super+Q	Fechar janela
 Super+F	Tela cheia
 Super+V	Alternar flutuante
 Super+M	Sair do Hyprland
+Super+H	Minimizar janela
+Super+Shift+H	Mostrar / esconder janelas minimizadas
 Super+1…0	Ir para o workspace 1–10
 Super+Shift+1…0	Mover janela para o workspace 1–10
 Super+, / Super+.	Workspace anterior / próximo

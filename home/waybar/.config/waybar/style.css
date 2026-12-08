@@ -101,8 +101,46 @@ button:hover {
 #custom-power {
     font-family: "Symbols Nerd Font";
     font-size: 16px;
-    padding: 7px 0;
     transition: color 150ms ease, background-color 150ms ease;
+}
+
+#apps,
+#system,
+#connections,
+#energy {
+    background-color: @overlay;
+    border-radius: 999px;
+    margin: 0 6px;
+}
+
+#tray,
+#custom-media,
+#cpu,
+#memory,
+#bluetooth,
+#network,
+#pulseaudio,
+#battery,
+#custom-power {
+    padding: 4px 0;
+}
+
+#apps > widget:first-child > *,
+#system > widget:first-child > *,
+#connections > widget:first-child > *,
+#energy > widget:first-child > * {
+    padding-top: 9px;
+}
+
+#apps > widget:last-child > *,
+#system > widget:last-child > *,
+#connections > widget:last-child > *,
+#energy > widget:last-child > * {
+    padding-bottom: 9px;
+}
+
+#custom-media {
+    min-width: 36px;
 }
 
 #custom-media.paused,
@@ -142,6 +180,7 @@ button:hover {
 
 #custom-power {
     color: @accent_bright;
+    min-width: 36px;
 }
 
 #custom-media:hover,

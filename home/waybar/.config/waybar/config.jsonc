@@ -1,4 +1,5 @@
 {
+  "include": "~/.config/waybar/tray.jsonc",
   "layer": "top",
   "position": "left",
   "width": 48,
@@ -8,16 +9,27 @@
   "spacing": 12,
   "modules-left": ["hyprland/workspaces"],
   "modules-center": ["clock"],
-  "modules-right": [
-    "custom/media",
-    "cpu",
-    "memory",
-    "bluetooth",
-    "network",
-    "pulseaudio",
-    "battery",
-    "custom/power"
-  ],
+  "modules-right": ["group/apps", "group/system", "group/connections", "group/energy"],
+
+  "group/apps": {
+    "orientation": "inherit",
+    "modules": ["tray", "custom/media"]
+  },
+
+  "group/system": {
+    "orientation": "inherit",
+    "modules": ["cpu", "memory"]
+  },
+
+  "group/connections": {
+    "orientation": "inherit",
+    "modules": ["bluetooth", "network", "pulseaudio"]
+  },
+
+  "group/energy": {
+    "orientation": "inherit",
+    "modules": ["battery", "custom/power"]
+  },
 
   "hyprland/workspaces": {
     "all-outputs": true,

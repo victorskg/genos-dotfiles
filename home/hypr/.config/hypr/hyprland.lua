@@ -96,6 +96,8 @@ hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + M", hl.dsp.exit())
+hl.bind(mod .. " + H", hl.dsp.window.move({ workspace = "special:minimized", follow = false }))
+hl.bind(mod .. " + SHIFT + H", hl.dsp.workspace.toggle_special("minimized"))
 
 for i = 1, 10 do
     local key = i % 10

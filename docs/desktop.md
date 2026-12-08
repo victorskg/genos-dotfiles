@@ -20,6 +20,8 @@ Layout is dwindle. Keyboard layout is Brazilian ABNT2. New windows open on the c
 | Super+F | Fullscreen |
 | Super+V | Toggle floating |
 | Super+M | Exit Hyprland |
+| Super+H | Minimize: move the window to the special workspace `minimized` without showing it |
+| Super+Shift+H | Show or hide the special workspace `minimized` |
 | Super+1 … Super+9, Super+0 | Workspace 1–10 |
 | Super+Comma / Super+Period | Previous / next workspace |
 | Super+Shift+1 … Super+Shift+0 | Move the window to that workspace |
@@ -57,14 +59,17 @@ Workspace rules bind workspace 1 to `eDP-1` (the laptop panel) and workspace 2 t
 
 ## Bar
 
-Waybar is a vertical island on the left edge, 48 px wide and fully rounded, floating `bar_margin` (12) from the screen. It has three sections: workspaces at the top, the clock (hours over minutes) in the middle, and the status cluster at the bottom. Windows tile in the remaining area. The active workspace is a circle in the theme accent with a soft glow.
+Waybar is a vertical island on the left edge, 48 px wide and fully rounded, floating `bar_margin` (12) from the screen. It has three sections: workspaces at the top, the clock (hours over minutes) in the middle, and the status cluster at the bottom. Windows tile in the remaining area.
+
+Hyprland has no minimize state. Super+H moves the active window to the special workspace `minimized`. Super+Shift+H shows that workspace over the current one. Super+Shift+1 … Super+Shift+0 moves a window back to a regular workspace. Applications that close to the tray keep running and stay reachable through the tray icon. The active workspace is a circle in the theme accent with a soft glow.
 
 The bar shows icons from Symbols Nerd Font. Names, percentages, and titles appear in the tooltip. The clock shows only the time, in EB Garamond. Its tooltip is Waybar's calendar. Scroll moves the month. Right click switches between month and year.
 
 Each occupied workspace is a circle. The focused window's icon sits inside that workspace. Empty workspaces stay hidden. 
 
-The status cluster, from top to bottom, is media, CPU, memory, Bluetooth, network, volume, battery, and power.
+The status cluster, from top to bottom, has four groups (Waybar `group/*` modules): apps (tray, media), system (CPU, memory), connections (Bluetooth, network, volume), and energy (battery, power). Each group is a capsule in the `overlay` color, 36 px wide and fully rounded, inset 6 px from the bar edges. Icons inside a group are 8 px apart. Groups are 12 px apart.
 
+- Tray shows StatusNotifierItem icons (Steam, Discord and similar) at 16 px. Left click activates the application. Right click opens its menu. `apply-theme` writes the tray settings to `tray.jsonc`, which `config.jsonc` includes, and draws Steam as a monochrome glyph in `fg` (`tray-steam.svg`, from `fa-steam_symbol` in Symbols Nerd Font). Waybar 0.16 loads custom tray icons only from absolute paths, which is why the path is generated. Other applications show their own icon.
 - Media shows play or pause. The tooltip is the artist and the title. Left click toggles playback through `playerctl`. Right click skips to the next track. The module is absent when no player is running. Paused media uses the muted color.
 - CPU and memory show an icon. The tooltip is the percentage. Warning starts at 70 and critical at 90.
 - Wi-Fi shows signal strength. Ethernet and a disconnected radio use their own icons. The tooltip is the network name. Click opens the Wi-Fi popup.
