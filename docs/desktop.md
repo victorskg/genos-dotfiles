@@ -63,7 +63,7 @@ Waybar is a vertical island on the left edge, 48 px wide with `radius_popup` (8)
 
 Hyprland has no minimize state. Super+H moves the active window to the special workspace `minimized`. Super+Shift+H shows that workspace over the current one. Super+Shift+1 … Super+Shift+0 moves a window back to a regular workspace. Applications that close to the tray keep running and stay reachable through the tray icon. The active workspace is marked by a 3 px bar in the theme accent on its left side, with no fill and no glow.
 
-The bar shows icons from Symbols Nerd Font. Names, percentages, and titles appear in the tooltip. The clock shows only the time, in EB Garamond. Its tooltip is Waybar's calendar. Scroll moves the month. Right click switches between month and year.
+The bar shows icons from Symbols Nerd Font. Names, percentages, and titles appear in the tooltip. The clock shows only the time, in EB Garamond. Its tooltip is Waybar's calendar: month and days in `fg`, weekdays in `muted`, week numbers in `faint`, today in the bright accent. Pango markup cannot read GTK colors, so `apply-theme` writes these colors to `calendar.jsonc`, which `config.jsonc` includes. Scroll moves the month. Right click switches between month and year.
 
 Each occupied workspace shows the focused window's icon. Inactive workspaces are drawn at 55% opacity and become opaque on hover. An urgent workspace uses the bright accent. Empty workspaces stay hidden.
 

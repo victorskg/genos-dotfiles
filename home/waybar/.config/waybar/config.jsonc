@@ -1,5 +1,5 @@
 {
-  "include": "~/.config/waybar/tray.jsonc",
+  "include": ["~/.config/waybar/tray.jsonc", "~/.config/waybar/calendar.jsonc"],
   "layer": "top",
   "position": "left",
   "width": 48,
@@ -47,14 +47,7 @@
       "mode": "month",
       "first-day-of-week": 1,
       "weeks-pos": "left",
-      "on-scroll": 1,
-      "format": {
-        "months": "<span color='#e4dcd2'><b>{}</b></span>",
-        "weekdays": "<span color='#b8aca6'><b>{}</b></span>",
-        "weeks": "<span color='#8a7f7a'><b>{}</b></span>",
-        "days": "<span color='#e4dcd2'>{}</span>",
-        "today": "<span color='#c1121f'><b><u>{}</u></b></span>"
-      }
+      "on-scroll": 1
     },
     "actions": {
       "on-scroll-up": "shift_up",
