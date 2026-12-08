@@ -215,7 +215,7 @@ static const char *device_icon(const char *name, int is_input) {
 
 static GtkWidget *node_row(const Node *node, int is_input) {
     GtkWidget *row = gtk_list_box_row_new();
-    GtkWidget *item = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+    GtkWidget *item = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 12);
     char name[192];
     GtkWidget *glyph;
     GtkWidget *label;
@@ -468,6 +468,7 @@ static void build_group(GtkWidget *box, Group *group) {
     gtk_widget_set_valign(group->scale, GTK_ALIGN_CENTER);
     group->percent = gtk_label_new("0%");
     gtk_widget_set_name(group->percent, "percent");
+    gtk_widget_set_valign(group->percent, GTK_ALIGN_CENTER);
     gtk_label_set_width_chars(GTK_LABEL(group->percent), 4);
     gtk_label_set_xalign(GTK_LABEL(group->percent), 1);
     gtk_box_pack_start(GTK_BOX(volume_row), group->scale, TRUE, TRUE, 0);

@@ -5,18 +5,18 @@ window { background-color: rgba(0, 0, 0, 0); }
 #panel {
     background-color: @surface;
     border: 1px solid @line;
-    border-radius: 16px;
+    border-radius: 8px;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     padding: 0;
 }
 
-#stack { margin: 18px 20px 14px; }
+#stack { margin: 16px; }
 
-#stack > * { margin-top: 7px; }
+#stack > * { margin-top: 8px; }
 
 #stack > *:first-child { margin-top: 0; }
 
-#stack > calendar { margin-top: 14px; }
+#stack > calendar { margin-top: 12px; }
 
 #time {
     color: @fg;
@@ -41,21 +41,21 @@ calendar {
     color: @fg;
     background-color: transparent;
     border: none;
-    padding: 7px 4px 0;
+    padding: 8px 4px 0;
 }
 
 calendar.header {
     color: @fg;
     background: transparent;
-    padding: 4px 0 7px;
+    padding: 4px 0 8px;
 }
 
 calendar.button {
     color: @muted;
     background: transparent;
     border: none;
-    border-radius: 8px;
-    padding: 4px 7px;
+    border-radius: 4px;
+    padding: 4px 8px;
     margin: 0 4px;
 }
 
@@ -64,7 +64,7 @@ calendar.button:hover { background-color: @overlay; color: @fg; }
 calendar:selected {
     color: @fg;
     background-color: @accent;
-    border-radius: 8px;
+    border-radius: 4px;
 }
 
 calendar:indeterminate { color: @faint; }

@@ -4,20 +4,20 @@ window { background-color: rgba(0, 0, 0, 0); }
 
 #panel {
     background-color: alpha(@surface, 0.88);
-    border: 1px solid alpha(@line, 0.9);
-    border-radius: 16px;
+    border: 1px solid @line;
+    border-radius: 8px;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     padding: 0;
 }
 
-#stack { margin: 18px 16px 16px; }
+#stack { margin: 16px; }
 #caption { margin-top: 2px; }
-#stack > #group { margin-top: 14px; padding-top: 14px; border-top: 1px solid alpha(@line, 0.9); }
-#stack > #caption + #group { margin-top: 14px; }
-#group > * { margin-top: 9px; }
+#stack > #group { margin-top: 16px; padding-top: 16px; border-top: 1px solid @line; }
+#stack > #caption + #group { margin-top: 16px; }
+#group > * { margin-top: 8px; }
 #group > *:first-child { margin-top: 0; }
-#header > button { margin-left: 5px; }
-#volume > #percent { margin-left: 11px; }
+#header > button { margin-left: 4px; }
+#volume > #percent { margin-left: 12px; }
 
 #sound {
     color: @fg;
@@ -51,9 +51,9 @@ row.current #name { font-weight: bold; color: @fg; }
     color: @danger;
     font-family: Inter, sans-serif;
     font-size: 11px;
-    margin-top: 9px;
-    padding: 5px 9px;
-    border-radius: 10px;
+    margin-top: 8px;
+    padding: 4px 8px;
+    border-radius: 4px;
     background-color: alpha(@danger, 0.1);
     border: 1px solid alpha(@danger, 0.3);
 }
@@ -62,8 +62,8 @@ row.current #name { font-weight: bold; color: @fg; }
     color: @fg;
     font-family: Inter, sans-serif;
     font-size: 11px;
-    padding: 3px 7px;
-    border-radius: 999px;
+    padding: 4px 8px;
+    border-radius: 4px;
     background-color: alpha(@overlay, 0.9);
 }
 
@@ -80,10 +80,10 @@ button {
     background: transparent;
     border: none;
     box-shadow: none;
-    border-radius: 999px;
+    border-radius: 4px;
     padding: 4px;
-    min-width: 25px;
-    min-height: 25px;
+    min-width: 24px;
+    min-height: 24px;
     color: @muted;
     transition: background-color 180ms ease, color 180ms ease;
 }
@@ -103,8 +103,8 @@ row.in { opacity: 1; }
 
 #item {
     margin: 2px 0;
-    padding: 8px 11px;
-    border-radius: 12px;
+    padding: 8px 12px;
+    border-radius: 6px;
     border: 1px solid transparent;
     transition: background-color 180ms ease, border-color 180ms ease;
 }
@@ -118,9 +118,9 @@ row.current #item {
 #action {
     font-family: "Symbols Nerd Font";
     font-size: 13px;
-    min-width: 23px;
-    min-height: 23px;
-    border-radius: 999px;
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: 4px;
     background-color: alpha(@overlay, 0.9);
     color: @fg;
 }
@@ -156,12 +156,12 @@ scale slider {
 tooltip {
     background-color: alpha(@surface, 0.94);
     border: 1px solid @line;
-    border-radius: 8px;
+    border-radius: 4px;
 }
 
 tooltip #tip {
     color: @fg;
     font-family: Inter, sans-serif;
     font-size: 11px;
-    padding: 2px 9px;
+    padding: 4px 8px;
 }

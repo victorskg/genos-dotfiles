@@ -494,7 +494,7 @@ static const char *signal_glyph(int signal) {
 
 static GtkWidget *net_row(const Net *net) {
     GtkWidget *row = gtk_list_box_row_new();
-    GtkWidget *box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+    GtkWidget *box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 12);
     GtkWidget *glyph = gtk_label_new(signal_glyph(net->signal));
     GtkWidget *ssid = gtk_label_new(net->ssid);
     GtkWidget *action = gtk_label_new(net->connected ? "\xF3\xB0\x8C\xB8" : "\xF3\xB0\x8C\xB7");
@@ -799,7 +799,7 @@ int main(void) {
     gtk_box_pack_start(GTK_BOX(header), title, TRUE, TRUE, 0);
     gtk_box_pack_end(GTK_BOX(header), app.sw, FALSE, FALSE, 0);
 
-    caption_row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
+    caption_row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
     gtk_widget_set_name(caption_row, "caption");
     app.status = gtk_label_new("Scanning...");
     gtk_widget_set_name(app.status, "status");

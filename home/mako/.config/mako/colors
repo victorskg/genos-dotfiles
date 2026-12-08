@@ -3,7 +3,7 @@
 background-color=#161112f0
 text-color=#f3e6d6
 border-color=#2a2022
-border-radius=16
+border-radius=8
 progress-color=over #ce0d1bff
 font=Inter 11
 format=<span foreground="#ff3b45" weight="bold">%s</span>  <span foreground="#9a8e88">%b</span>

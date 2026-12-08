@@ -10,29 +10,29 @@ window#waybar {
 .modules-center,
 .modules-right {
     margin: 0;
-    padding: 10px 0;
+    padding: 12px 0;
 }
 
 window.popup,
 .csd.popup decoration {
     background: transparent;
     box-shadow: none;
-    border-radius: 16px;
+    border-radius: 8px;
 }
 
 menu {
     background: @surface;
     border: 1px solid @line;
-    border-radius: 16px;
+    border-radius: 8px;
     color: @fg;
-    padding: 6px;
+    padding: 4px;
     -GtkMenuItem-toggle-spacing: 0;
 }
 
 menuitem {
     color: @fg;
-    padding: 6px 12px;
-    border-radius: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
 }
 
 menuitem:hover {
@@ -52,7 +52,7 @@ menuitem arrow {
 menu separator {
     background-color: @line;
     min-height: 1px;
-    margin: 6px 8px;
+    margin: 4px 8px;
 }
 
 button,
@@ -70,10 +70,10 @@ button:hover {
     font-family: "Symbols Nerd Font";
     font-size: 14px;
     color: @faint;
-    min-width: 27px;
-    min-height: 27px;
+    min-width: 28px;
+    min-height: 28px;
     padding: 0;
-    margin: 3px 6px;
+    margin: 4px 8px;
     border-radius: 0;
     opacity: 0.55;
     transition: color 150ms ease, opacity 150ms ease, box-shadow 150ms ease;
@@ -117,7 +117,7 @@ button:hover {
 #clock {
     font-family: "EB Garamond";
     font-size: 18px;
-    padding: 6px 0;
+    padding: 8px 0;
 }
 
 #custom-media,
@@ -137,7 +137,7 @@ button:hover {
 #apps,
 #connections,
 #energy {
-    margin: 0 14px;
+    margin: 0 12px;
 }
 
 #apps,
@@ -160,13 +160,13 @@ button:hover {
 #apps > widget:first-child > *,
 #connections > widget:first-child > *,
 #energy > widget:first-child > * {
-    padding-top: 9px;
+    padding-top: 8px;
 }
 
 #apps > widget:last-child > *,
 #connections > widget:last-child > *,
 #energy > widget:last-child > * {
-    padding-bottom: 9px;
+    padding-bottom: 8px;
 }
 
 #custom-media {
@@ -224,7 +224,7 @@ button:hover {
 tooltip {
     background: @surface;
     border: 1px solid @line;
-    border-radius: 12px;
+    border-radius: 4px;
 }
 
 tooltip label {

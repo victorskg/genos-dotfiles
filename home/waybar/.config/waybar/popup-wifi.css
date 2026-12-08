@@ -5,23 +5,23 @@ window { background-color: rgba(0, 0, 0, 0); }
 /* ---------- Panel ---------- */
 #panel {
     background-color: alpha(@surface, 0.88);
-    border: 1px solid alpha(@line, 0.9);
-    border-radius: 16px;
+    border: 1px solid @line;
+    border-radius: 8px;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     padding: 0;
 }
 
-#stack { margin: 18px 16px 16px; }
+#stack { margin: 16px; }
 
 #caption { margin-top: 2px; }
-#stack > #list-wrap { margin-top: 13px; }
-#stack > #secret { margin-top: 11px; }
-#stack > #error { margin-top: 9px; }
-#stack > #rescan { margin-top: 13px; }
+#stack > #list-wrap { margin-top: 12px; }
+#stack > #secret { margin-top: 12px; }
+#stack > #error { margin-top: 8px; }
+#stack > #rescan { margin-top: 12px; }
 
-#secret > * { margin-top: 7px; }
+#secret > * { margin-top: 8px; }
 #secret > *:first-child { margin-top: 0; }
-#secret-row > button { margin-left: 5px; }
+#secret-row > button { margin-left: 4px; }
 
 /* ---------- Typography ---------- */
 #title {
@@ -49,8 +49,8 @@ row.connected #ssid { font-weight: bold; color: @fg; }
     color: @danger;
     font-family: Inter, sans-serif;
     font-size: 11px;
-    padding: 5px 9px;
-    border-radius: 10px;
+    padding: 4px 8px;
+    border-radius: 4px;
     background-color: alpha(@danger, 0.1);
     border: 1px solid alpha(@danger, 0.3);
 }
@@ -74,10 +74,10 @@ button {
     background: transparent;
     border: none;
     box-shadow: none;
-    border-radius: 10px;
+    border-radius: 4px;
     padding: 2px;
-    min-width: 22px;
-    min-height: 22px;
+    min-width: 24px;
+    min-height: 24px;
     font-size: 13px;
     color: @muted;
     transition: background-color 180ms ease, color 180ms ease;
@@ -90,8 +90,8 @@ button:disabled { color: @faint; background: transparent; }
 #rescan {
     font-family: Inter, "Symbols Nerd Font", sans-serif;
     font-size: 13px;
-    padding: 8px 11px;
-    border-radius: 999px;
+    padding: 8px 12px;
+    border-radius: 6px;
     color: @fg;
     background-color: alpha(@overlay, 0.9);
 }
@@ -141,8 +141,8 @@ row.in { opacity: 1; }
 
 #item {
     margin: 2px 0;
-    padding: 9px 11px;
-    border-radius: 12px;
+    padding: 8px 12px;
+    border-radius: 6px;
     border: 1px solid transparent;
     transition: background-color 180ms ease, border-color 180ms ease;
 }
@@ -159,9 +159,9 @@ row.connected #item {
     font-family: "Symbols Nerd Font";
     font-size: 14px;
     color: @muted;
-    min-width: 27px;
-    min-height: 27px;
-    border-radius: 999px;
+    min-width: 28px;
+    min-height: 28px;
+    border-radius: 4px;
     background-color: alpha(@overlay, 0.9);
 }
 
@@ -174,14 +174,14 @@ row.connected #action {
 tooltip {
     background-color: alpha(@surface, 0.94);
     border: 1px solid @line;
-    border-radius: 8px;
+    border-radius: 4px;
 }
 
 tooltip #tip {
     color: @fg;
     font-family: Inter, sans-serif;
     font-size: 11px;
-    padding: 2px 9px;
+    padding: 4px 8px;
 }
 
 /* ---------- Entry ---------- */
@@ -190,12 +190,12 @@ entry {
     color: @fg;
     font-family: Inter, sans-serif;
     font-size: 11px;
-    border: 1px solid alpha(@line, 0.8);
-    border-radius: 8px;
+    border: 1px solid @line;
+    border-radius: 4px;
     padding: 4px 8px;
     min-height: 0;
     caret-color: @accent_bright;
-    margin-right: 5px;
+    margin-right: 4px;
     transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
@@ -217,7 +217,7 @@ scrollbar trough {
 
 scrollbar slider {
     min-width: 3px;
-    border-radius: 6px;
+    border-radius: 4px;
     background-color: alpha(@fg, 0.12);
 }
 

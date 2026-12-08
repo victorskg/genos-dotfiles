@@ -281,7 +281,7 @@ cat > "$root/home/waybar/.config/waybar/surface.css" <<EOF
 window#waybar {
     background-color: $(rgba_css surface opacity_bar);
     border: 1px solid $(rgba_css line opacity_bar);
-    border-radius: $((val[bar_width] / 2))px;
+    border-radius: ${val[radius_popup]}px;
 }
 EOF
 
